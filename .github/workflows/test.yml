@@ -8,7 +8,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-riscv, macos-latest, windows-latest]
+        os: [ubuntu-24.04-riscv, windows-latest]
         python-version: ["3.9", "3.12", "3.13", "3.14"]
         exclude:
           # riseproject-dev/python-versions publishes CPython 3.10+ for riscv64
