@@ -8,16 +8,21 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-24.04-riscv, windows-latest]
         python-version: ["3.9", "3.12", "3.13", "3.14"]
+        exclude:
+          # riseproject-dev/python-versions publishes CPython 3.10+ for riscv64
+          - os: ubuntu-24.04-riscv
+            python-version: "3.9"
     steps:
       - uses: actions/checkout@v1
         with:
           submodules: true
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7.1.0
         with:
           python-version: ${{ matrix.python-version }}
+          mirror: ${{ matrix.os == 'ubuntu-24.04-riscv' && 'https://raw.githubusercontent.com/riseproject-dev/python-versions/main' || '' }}
           cache: "pip" # caching pip dependencies
 
       - name: Install requirements
